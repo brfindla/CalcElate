@@ -1,0 +1,1 @@
+PAGE -F MATHFILE -D -L -W LPT1

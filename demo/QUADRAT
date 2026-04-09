@@ -1,0 +1,28 @@
+/*****************************************************************************/
+/*      CalcElate (TM) 1.1     (C) Copyright 1990     Brian R. Findlay       */
+/*****************************************************************************/
+/*****      Quadratic Formula - A demonstration for CalcElate 1.1        *****/
+/*****************************************************************************/
+/****    Complete the square on the first two terms of the equation:      ****/
+/****                        AX^2 + BX + C = 0                            ****/
+/****       Then.... Assign Values To A, B, and C, Then Solve For X       ****/
+/*****************************************************************************/
+/****  NOTE: CalcElate will issue an error if "Chemist.lib" was loaded,   ****/
+/****        since "B" was defined as a constant in that file and it is   ****/
+/****        being used as a variable here.                               ****/
+/*****************************************************************************/
+
+          get('ENTER A: ') := A           /* ASSIGN A VALUE TO A */
+          get('ENTER B: ') := B           /* ASSIGN A VALUE TO B */
+          get('ENTER C: ') := C           /* ASSIGN A VALUE TO C */
+
+
+                /* NOW DO THE QUADRADIC EQUATION */
+
+  (-B + 2\( B**2 - (4 * A * C)))/(2 * A) =    /* POSITIVE QUAD */
+
+  (-B - 2\( B**2 - (4 * A * C)))/(2 * A) =    /* NEGATIVE QUAD */
+
+/*****************************************************************************/
+/********************************    finis   *********************************/
+/*****************************************************************************/

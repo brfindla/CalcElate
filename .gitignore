@@ -1,0 +1,18 @@
+# CalcElate .gitignore
+
+# Compiled artifacts — these belong in _archive/, not git
+*.OBJ
+*.EXE
+*.BAK
+TMP*.$$$
+*.LIB
+
+# Borland project/desktop files
+*.DSK
+
+# OS artifacts
+Thumbs.db
+.DS_Store
+
+# Archive directory — on disk only, not tracked by git
+_archive/

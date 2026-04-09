@@ -1,0 +1,304 @@
+/*****************************************************************************/
+/*****    ===========================================================    *****/
+/*****      TESTFILE - THIS FILE IS USED TO TEST AND DEMONSTRATE THE     *****/
+/*****      FUNCTIONS OF CalcElate 1.1, A MATHEMATICS INTERPRETER.       *****/
+/*****    ===========================================================    *****/
+/*****************************************************************************/
+/*****       CalcElate 1.1   (C) Copyright 1990    Brian R. Findlay      *****/
+/*****************************************************************************/
+/*****      The following functions are not tested in this file:         *****/
+/*****      get(),  include, cls.                                        *****/
+/*****************************************************************************/
+
+
+         /* LET'S START SIMPLE AND WORK UP TO THE HARD STUFF */
+
+PREC "%3.2f";           /* SET THE PRINTING PRECISION TO TWO DECIMAL PLACES */
+
+           /* PERFORM SIMPLE OPERATIONS WITH DIFFERENT NOTATIONS */
+
+2 + 2 =    2.0 + 2.0 =    2E0 + 2E0 =    2.0E+0 + 2.0E+0 =
+5 - 3 =    5.0 - 3.0 =    5E0 + 3E0 =    5.0E+0 + 3.0E+0 =
+1 / 4 =    1.0 / 4.0 =    1E0 / 4E0 =    1.0E+0 / 4.0E+0 =
+3 * 2 =    3.0 * 2.0 =    3E0 * 2E0 =    3.0E+0 * 2.0E+0 =
+
+			/* TEST OPERATOR PRECIDENCE IS LEFT TO RIGHT SOLVING */
+
+                       /* SHOULD BE 5.00 IF SOLVED LEFT TO RIGHT          */
+      100 - 50 - 25 - 10 - 10 =
+
+                       /* (4/2) = 2, (2/2) = 1, (1/2) = .5, (.5/2) = 0.25 */
+      4.0/2.0/2.0/2.0/2.0 =
+
+                       /* LEFT TO RIGHT WITH ROOT FUNCTION                */
+                       /* READS ((((16\65536)\4)\16)\16) = 2.00           */
+      16.0\65536\4.0\16.0\16.0 =
+
+                       /* MIX AND MATCH EQUATIONS                         */
+                       /* PRECIDENCE ALWAYS: (), **, !, GET, \, BITWISE,  */
+                       /*  /, * , - , AND +.                              */
+
+                       /*                              ANSWER = -53618.65 */
+      3.2E2 -3.2 * -(-((LN(2)*EX(2))! +LOG(EXP(10))) - -17E-2)**2 =
+
+                       /*                              ANSWER = 103.41    */
+      ABS(RND**(.5)(12.3\4100 )- CEIL(4.2)**2 +FLOOR!(4.9+1)) =
+
+                      /*                               ANSWER = 0.71      */
+      MOD**(.5)(RND!5.5 + CEIL 6.1- FLOOR**2 2.5 + CEIL**2 3.9 + .5) =
+
+                      /*                               ANSWER = 10.00     */
+      LN(EX(LOG(EXP(LN(EX(LOG(EXP(LN(EX(LOG(EXP(10)))))))))))) =
+
+                       /*                      ANSWER 199.00              */
+      50.0 + 150 - 100/2E2 * 2 =
+      5E1 + 1.5E2 - 10**2/( 2 * 10E1) * 2 =
+      50 + 1500E-1 - 1.0E+2/200 * 2 =
+      0.5E+2 + 0.15E3 - 1000E-1/2.0E+2 * 2 =
+
+					/* TEST OUTON AND OUTOFF FUNCTIONS */
+
+#OUTOFF;
+
+							/*  YOU CAN'T SEE ME */
+#OUTON;
+
+LOG(1000) =
+
+
+                       /* TRY LOG, AND MIX AND MATCH WITH                 */
+                       /* EXPONENTS AND EXPONENTS WITH NESTED EXPONENTS   */
+
+      LN 100 =              /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN(100) =             /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN(50 + 50) =         /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN 10**2 =            /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN (10**2) =          /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN (10)**2 =          /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN(5 + 5)**2 =        /* NATURAL LOG OF 100 ANSWER = 4.61    */
+      LN**2 (100) =         /* NATURAL LOG OF 100 SQUARED = 21.21  */
+      LN**2 (10)**2 =       /* NATURAL LOG OF 100 SQUARED = 21.21  */
+      LN**(1/2+1.5)10**2 =  /* NATURAL LOG OF 100 SQUARED = 21.21  */
+      LN**(2**2 -2)10**2 =  /* NATURAL LOG OF 100 SQUARED = 21.21  */
+      LN**(2**(1+1)-2)100=  /* NATURAL LOG OF 100 SQUARED = 21.21  */
+      LN**4 100 =           /* NAT LOG OF 100 TO THE 4TH = 449.76  */
+      LN**2**2 100 =        /* NAT LOG OF 100 TO THE 4TH = 449.76  */
+      LN**(1+1)**(5-3)100=  /* NAT LOG OF 100 TO THE 4TH = 499.76  */
+      LN**(EX(LN(4)))100=   /* NAT LOG OF 100 TO THE 4TH = 499.76  */
+      LN**(EX**2(LN(2)))100=/* NAT LOG OF 100 TO THE 4TH = 499.76  */
+
+
+                     /*   TRIGINOMETRIC FUNCTIONS    */
+
+DEG;                                           /* SET TRIG UNITS TO DEGREES */
+
+-SIN 45 =    SIN (90) =    SIN 180.00 =    SIN 2.7E2 =
+-COS 45 =    COS (90) =    COS 180.00 =    COS 2.7E2 =
+-TAN 45 =    TAN (25) =    TAN 180.00 =    TAN 2.5E1 =
+-CSC 45 =    CSC (90) =    CSC 115.00 =    CSC 2.7E2 =
+-SEC 45 =    SEC (25) =    SEC 180.00 =    SEC 2.5E1 =
+-COT 45 =    COT (90) =    COT 115.00 =    COT 2.7E2 =
+ASIN 45 =      ACOS 45 =      ATAN 45 =
+SINH 45 =      COSH 45 =      TANH 45 =
+
+#const PIE 3.14159265358979323846;              /* ASSIGN THIS NUMBER TO PIE */
+RAD;                                           /* SET TRIG UNITS TO RADIANS */
+
+-SIN(PIE/4)=  SIN(PIE/2) =   SIN PIE =      SIN(1.5*PIE)=
+-COS(PIE/4)=  COS(PIE/2) =   COS PIE =      COS(1.5*PIE)=
+-TAN(PIE/4)=  TAN(.138*PIE)= TAN PIE =      TAN(.138*PIE)=
+-CSC(PIE/4)=  CSC(PIE/2) =   CSC(.639*PIE)= CSC(1.5*PIE)=
+-SEC(PIE/4)=  SEC(.138*PIE)= SEC PIE =      SEC(.138*PIE)=
+-COT(PIE/4)=  COT(PIE/2) =   COT(.639*PIE)= COT(1.5*PIE)=
+ASIN(PIE/4)= ACOS(PIE/4) =  ATAN(PIE/4)  =
+SINH(PIE/4)= COSH(PIE/4) =  TANH(PIE/4) =
+
+GRAD;                                        /* SET TRIG UNITS TO GRADIENTS */
+
+-SIN 50 =    SIN(100) =    SIN 200.00 =    SIN 3.0E2 =
+-COS 50 =    COS(100) =    COS 200.00 =    COS 3.0E2 =
+-TAN 50 =    TAN(27.7)=    TAN 200.00 =    TAN 2.77E1=
+-CSC 50 =    CSC(100) =    CSC 127.70 =    CSC 3.0E2 =
+-SEC 50 =    SEC(27.7)=    SEC 200.00 =    SEC 2.77E1=
+-COT 50 =    COT(100) =    COT 127.70 =    COT 3.0E2 =
+ASIN 50 =      ACOS 50 =      ATAN 50 =
+SINH 50 =      COSH 50 =      TANH 50 =
+
+DEG;
+SIN 45 =
+RTRIG;                                      /*  RESTORE LAST TRIG UNITS USED */
+SIN 50 =
+RTRIG;                                      /*  RESTORE LAST TRIG UNITS USED */
+SIN (PIE/4) =
+RTRIG;                                      /*  RESTORE LAST TRIG UNITS USED */
+SIN 45 =
+					/* DECLARE VARIABLES */
+
+101 * 32 := CAT		202 * 3 := _CAT		303 * 3 := _CAT_ 	404 * 6 := DOG
+
+1 := _A_REALLY_REALLY_REALLY_LOOOOOOOOOOOOOOOONG_VARIABLE_
+2 := _
+3 := SCOOBY
+4 := DO_WAA
+5 := ba_ba
+6 := SCOOBY_DO_WA
+7 := _1234567890
+
+					/* PRINT VARIABLES */
+
+CAT =          _CAT =          _CAT_ =           DOG =
+
+  _A_REALLY_REALLY_REALLY_LOOOOOOOOOOOOOOOONG_VARIABLE_ 
++ _
++ SCOOBY
++ DO_WAA
++ BA_BA
++ SCOOBY_DO_WA
++ _1234567890
+=
+
+				/* DEFINE SOME MACROS  */
+
+#macro e_fud( frankly, Id, rather, be, in, Philidelphia)
+	frankly + id - rather + frankly + id * be - in/philidelphia;
+
+#macro do_that( that, thang )
+	that * thang + that * thang +  thang - that + that/thang;
+
+#macro tax_man( mike )
+			(mike * .057) + mike;
+
+#macro mr_cresote( George, food , by_george)
+		sin(george) + log**food by_george + george + by_george;
+
+#macro philidelphia( never, stuff, water, touch, the, fish, in, it)
+	water + water + never + touch + the + stuff + fish + in + it;
+
+
+				/* USE SOME MACROS */
+													 /* 188.00 */
+
+E_FUD(10, 2 + 3 , LOG(100), 33, 2, 33.2 - 1782 * 343) =
+
+			  /* 12.5 */	
+			
+DO_THAT(3,2) =
+
+											 /* 12.5 + 105.7 + 12.5 */
+
+DO_THAT(3,2) + TAX_MAN(100) + DO_THAT(3,2) =
+
+								  /* -19.00  */
+
+10 + 33 - MR_CRESOTE(90,2,10) + 40 =
+
+								/* 39.00 */
+
+PHILIDELPHIA(1,2,3,4,5,6,7,8) = 
+
+
+				 /* DEFINE SOME CONSTANTS */
+
+#CONST DUCK 2\16;
+
+#CONST MOOSE 3\9;
+
+#CONST PYE 3.1415;
+
+#CONST TOO_PYE PYE * 2;
+
+				/* USE SOME CONSTANTS */
+
+DUCK =
+
+MOOSE =
+
+PYE =
+
+TOO_PYE = 
+
+DUCK + 2 + MOOSE + 3 +  PYE + 4 + TOO_PYE =
+
+
+				/* TEST ALL THE GENERAL MATH FUNCTIONS */
+
+LOG(100) =
+EXP(100) =
+LN(100) =
+EX(100) =
+ABS(-100) =
+RND(1.5) =
+RND(1.499999999999) =
+MOD(1.5) =
+MOD(1.499999999999) =
+SQRT(16) =
+CEIL(1) =
+CEIL(1.00001) =
+FLOOR(1) =
+FLOOR(1.9999999999999) =
+0ffffffffH =[UN]
+
+          /*  EVALUATE HEXADECIMAL, OCTAL AND BINARY EQUATIONS */
+
+/* HEXADECIMAL FIRST */                            /* OUTPUT IN DECIMAL     */
+ 0FFFFH + 0ffffh + 0FFFFH + 0ffffh + 0FFFFH  =
+
+                                                   /* OUTPUT IN HEXADECIMAL */
+ 0FFFFH + 0ffffh + 0FFFFH + 0ffffh + 0FFFFH  =[HEX]
+
+                                                   /* OUTPUT IN OCTAL       */
+ 0FFFFH + 0ffffh + 0FFFFH + 0ffffh + 0FFFFH  =[OCT] 
+
+                                                   /* OUTPUT IN BINARY      */
+ 0FFFFH + 0ffffh + 0FFFFH + 0ffffh + 0FFFFH  =[BIN]        
+
+/* OCTAL SECOND */                                 /* OUTPUT IN DECIMAL     */
+ 0123456O + 0123456Q + 0123456o + 0123456q   = 
+
+                                                   /* OUTPUT IN HEXADECIMAL */
+ 0123456O + 0123456Q + 0123456o + 0123456q   =[HEX] 
+
+                                                   /* OUTPUT IN OCTAL       */
+ 0123456O + 0123456Q + 0123456o + 0123456q   =[OCT]
+
+                                                   /* OUTPUT IN BINARY      */
+ 0123456O + 0123456Q + 0123456o + 0123456q   =[BIN]
+
+/* BINARY THIRD */                                 /* OUTPUT IN DECIMAL     */
+ 01011100b + 1110111001B + 100010110B + 011B =
+
+                                                   /* OUTPUT IN HEXADECIMAL */
+ 01011100b + 1110111001B + 100010110B + 011B =[HEX]
+
+                                                   /* OUTPUT IN OCTAL       */
+ 01011100b + 1110111001B + 100010110B + 011B =[OCT]
+
+                                                   /* OUTPUT IN BINARY      */
+ 01011100b + 1110111001B + 100010110B + 011B =[BIN]
+
+/* MIXED FLOATING POINT BASES WITH OUTPUT IN MIXED FLOATING POINT BASES */
+
+/* HEX */     /* BINARY */     /* OCTAL */   /* BASE 36 */  /* IN BASE 29 */
+16:ffcf.dea + 2:010101.11001 + 8:7731.226  + 36:MST.3000 =[29]
+
+/* BASE 3 */  /* BASE 12 */  /* BASE 9 */   /* OUTPUT IN BASE 6 */
+-3:2112.21  - 12:AABB.21  +  -9:8237.765  =[6]
+
+/* SELECTABLE ONE TIME OUTPUT COERCIONS */
+
+  /* FLOATING POINT DEFAULT OUTPUT */	
+5555.5555 =['%f']
+
+  /* FLOATING POINT RIGHT JUSTIFIED 9 DIGIT CHARACTERS WITH 3 DECIMAL PLACES */   
+5555.5555 =['%9.3f']
+
+  /* DEFAULT EXPONENTIAL NOTATION */ 
+5555.5555 =['%e']	   
+
+  /* EXPONENTIAL NOTATION 4 DIGITS TOTAL */
+5555.5555 =['%.4e']	   
+
+
+/*****************************************************************************/
+/*****                               FINIS                               *****/
+/*****************************************************************************/

@@ -1,0 +1,20 @@
+/*****************************************************************************/
+/*****   CalcElate (TM) 1.1     (C) Copyright 1990    Brian R. Findlay   *****/ 
+/*****************************************************************************/
+/*****  File "MATH.SET" -                                                *****/
+/*****  This is the custom user configuration file for CalcElate  1.1    *****/
+/*****  (executable file name is MATH.EXE).  It is used to configure     *****/
+/*****  CalcElate.  Uses inclued; which library files to load, setting   *****/
+/*****  the triginometric units,  printing precision and any other set   *****/
+/*****  up information the user desires.                                 *****/
+/*****************************************************************************/
+
+#const PI 3.14159265358979323846;        /* ASSIGN THIS NUMBER TO PI         */
+/* #include <ELECTRON.LIB>;   */         /* ELECTRONICS CONSTANTS AND MACROS */
+#include <CONVERSN.LIB>;                 /* TEMP, DISTANCE, WEIGHT CONVERSNS */
+/* #include <CHEMIST.LIB>;    */         /* ATOMIC WEIGHTS, FORMULAS         */
+
+
+/*****************************************************************************/
+/*****                          finis                                    *****/
+/*****************************************************************************/

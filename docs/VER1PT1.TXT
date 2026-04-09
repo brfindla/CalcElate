@@ -1,0 +1,48 @@
+									CalcElate 1.1
+								 	    9/90
+									Brian Findlay
+
+
+This is the latest version of CalcElate, a mathematical CAD program.
+This version contains some significant revisions over the last 
+version (1.0).
+
+NEW functions:
+
+	Type MATH
+			This will get you into a line interpreter mode. Up
+			arrow and down arrows scroll through previously entered
+			equations.  The <ins>, <del>, Home, End, and <BS> keys
+			are all functional. The Esc key exits the program.
+
+	Online Help <F1>
+			While in the line editor, the F1 key will get you help
+			on whatever the word the cursor is on.  If libries are
+			used, help is also available.  For example: The lib file
+			Conversn.lib was loaded, you what to see all conversions
+			relative to FEET. Type the word FEET place the cursor on
+			it and press F1. Help is on the way. If the cursor is 
+			not on a word when the F1 key is pressed, a general help
+			menu is displayed.  If you define your own macros or 
+			constants, a comment line may be added that will be 
+			searched and displayed with the online help.
+
+	Base conversions:  Now will support any floating point number as
+			an input from base 2 to base 36 in the following format.
+			<base>:<whole num 0..Z>.<factional part 0..Z>
+			Example 255 (dec) in base sixteen (hexadecimal) would be
+			entered like this 16:ff = 255. Output conversions are
+			performed by using =[<2..36>] in place of the equals sign.
+			for example to get a floating point output in base 16, type
+			255.345 =[2].
+
+	There are several more features added to this release of
+	CalcElate 1.1, a quick brows through the manual will give you the
+	rest. Look for the next version in December - January.
+
+										Thanx 
+
+										Brian R. Findlay
+									
+
+
